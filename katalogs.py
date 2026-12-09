@@ -12,6 +12,15 @@ katalogs = [
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
 
+def paradit_izvelni():
+    izvelne = """
+[cyan]1 - Parādīt katalogu[/cyan]
+[cyan]2 - Pievienot ierakstu[/cyan]
+[cyan]3 - Beigt programmu[/cyan]
+"""
+    console.print(Panel(izvelne, title="GALVENĀ IZVĒLNE", border_style="cyan"))
+
+
 def paradit():
     tabula = Table(title="Katalogs")
     tabula.add_column("Nosaukums")
@@ -23,6 +32,40 @@ def paradit():
         tabula.add_row(i["nosaukums"], i["tips"], str(i["vertejums"]))
 
     console.print(tabula)
+
+
+# Jauna ieraksta pievienošana
+def pievienot_ierakstu():
+    n = input("Nosaukums: ")
+    t = input("Tips: ")
+    z = input("Žanrs: ")
+
+    try:
+        v = int(input("Vērtējums: "))
+        if not 0 <= v <= 10:
+            console.print("[bold red]Kļūda: vērtējumam jābūt no 0 līdz 10![/bold red]")
+            return
+    except ValueError:
+        console.print("[bold red]Kļūda: jāievada skaitlis![/bold red]")
+        return
+
+    s = input("Statuss (Pabeigts/Plānots): ")
+
+    if s not in ["Pabeigts", "Plānots"]:
+        console.print("[bold red]Kļūda: nepareizs statuss![/bold red]")
+        return
+
+    katalogs.append({
+        "nosaukums": n,
+        "tips": t,
+        "zanrs": z,
+        "vertejums": v,
+        "statuss": s
+    })
+
+    console.print("[green]Ieraksts veiksmīgi pievienots![/green]")
+
+
 
 console.print(Panel("FILMU UN SPĒĻU KATALOGS v0.1", style="bold cyan"))
 

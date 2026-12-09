@@ -4,8 +4,8 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 Galvenā repozitorija
 
 ## Autors un variants
-- **Autors: Oto Jauja**
-- **Izvēlētais variants: Abi**
+- **Autors: Edgars Mačukāns**
+- **Izvēlētais variants: A**
 
 ## Plānotie uzlabojumi
 - TODO: pievieno savas 2–3 plānotās funkcijas.

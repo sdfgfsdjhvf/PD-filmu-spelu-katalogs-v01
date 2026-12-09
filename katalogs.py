@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs v0.1 (A variants - Rich)
+# Filmu un spēļu katalogs v0.2 (A variants - Rich)
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
